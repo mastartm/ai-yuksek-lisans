@@ -89,6 +89,15 @@ window.QUIZ_YZ_4 = {
       explain: 'Karmaşıklık kaynakları: kategori fazlalığı, ilişki yoğunluğu ve dinamik güncellemeler.', ref: '4.3.7 Kategorilerde Karmaşıklık ve Belirsizlik' },
     { topic: 'Zorluklar', q: 'Yeşil domatesin “domates mi değil mi” sorusu hangi zorluğa örnektir?',
       options: ['Belirsizlik altında kategorileştirme', 'Hesaplamalı karmaşıklık', 'Güncellenebilirlik', 'Ölçüm'], correct: 0,
-      explain: 'Belirsizlik kaynakları: eksik bilgi, çelişkili bilgi ve sınır durumlar.', ref: '4.3.7' }
+      explain: 'Belirsizlik kaynakları: eksik bilgi, çelişkili bilgi ve sınır durumlar.', ref: '4.3.7' },
+    { topic: 'Bilgi sistemleri', q: 'İki hastane aynı klinik kavram için farklı eş anlamlı terimler kullanıyor. SNOMED CT ile bu durum nasıl temsil edilir?',
+      options: ['Her terim ayrı bir hastalık sayılır', 'İki açıklama aynı kavrama bağlanır', 'İki terim arasında alt sınıf ilişkisi kurulur', 'Yalnızca daha kısa terim saklanır'], correct: 1,
+      explain: 'Sözcükler farklı olsa da kavram aynı olabilir. Eş anlamlılık bir alt tür ilişkisi kurmaz.', ref: '4.2 Ontolojik Mühendislik' },
+    { topic: 'Bilgi sistemleri', q: 'Wikidata örneğinde “Türkiye → başkenti → Ankara” ifadesinin özelliği hangisidir?',
+      options: ['Türkiye', 'Ankara', 'Başkenti', 'İfadenin kaynağı'], correct: 2,
+      explain: 'Özellik, öğeyi değere bağlar. Burada Türkiye öğe ve Ankara değerdir.', ref: '4.2 Ontolojik Mühendislik' },
+    { topic: 'Bilgi sistemleri', q: 'Cyc örneğinde kalemin kutuyla birlikte taşındığı sonucunu hangi ek bilgi destekler?',
+      options: ['Kalem taşıma boyunca kutunun içindeydi', 'Kalem kutudan daha hafiftir', 'Kutu daha önce boştu', 'Kalemin rengi biliniyor'], correct: 0,
+      explain: 'Kuralın uygulanması için nesnenin taşıma sırasında kutuda kalması gerekir. Başlangıçtaki konumu tek başına yetmez.', ref: '4.2 Ontolojik Mühendislik' }
   ]
 };

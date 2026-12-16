@@ -59,6 +59,15 @@ window.QUIZ_AR_2 = {
       explain: 'Önce genel (temel) amaç, ardından onu gerçekleştirmek için alt amaçlar belirtilir.', ref: '2.5 Araştırmanın Amacı' },
     { topic: 'Rapor', q: '“Bu çalışmada sınav kaygısı, kaygı ölçeğinden alınan toplam puandır.” ne tür tanımdır?',
       options: ['İşlevsel (işlemsel) tanım', 'Kavramsal tanım', 'Sayıltı', 'Hipotez'], correct: 0,
-      explain: 'Kavram, nasıl ölçüldüğüyle tanımlandığı için işlevsel tanımdır. Kavramı başka kavramlarla açıklamak kavramsal tanımdır.', ref: '2.9 Araştırmalarda Tanım Yazma' }
+      explain: 'Kavram, nasıl ölçüldüğüyle tanımlandığı için işlevsel tanımdır. Kavramı başka kavramlarla açıklamak kavramsal tanımdır.', ref: '2.9 Araştırmalarda Tanım Yazma' },
+    { topic: '4N1K', q: '“Aynı öğrenciler iki hafta uyku günlüğü tuttu.” ifadesi 4N1K formunda hangi soruyu yanıtlar?',
+      options: ['Niçin?', 'Nasıl?', 'Ne bulunmuş?', 'Kim?'], correct: 1,
+      explain: 'Günlük tutma, verinin nasıl toplandığını anlatır. Sonuç için ölçümlerin karşılaştırılması gerekir.', ref: '2.2 Literatür Tarama · Tablo 2.2' },
+    { topic: '4N1K', q: 'Özette çalışmayı Kampüs Araştırma Grubunun yürüttüğü, 40 öğrencinin katıldığı yazıyor. Kim alanına ne kaydedilir?',
+      options: ['40 öğrenci', 'Üniversitenin tüm öğrencileri', 'Kampüs Araştırma Grubu', 'Derginin editörü'], correct: 2,
+      explain: 'Kim sorusu araştırmayı yürütenleri sorar. Katılımcılar yöntemle birlikte kaydedilebilir.', ref: '2.2 Literatür Tarama · Tablo 2.2' },
+    { topic: '4N1K', q: 'Normal haftada 7, sınav haftasında 6 saatlik ortalama uyku ölçüldü. Bulguyu en doğru hangi not aktarır?',
+      options: ['Sınavlar kesinlikle uyku kaybına yol açtı.', 'Her öğrenci bir saat az uyudu.', 'Öğrenciler günlük tuttu.', 'Sınav haftasında ortalama uyku bir saat daha kısaydı.'], correct: 3,
+      explain: 'Ortalamalar arasındaki fark gözlemdir. Tek tek öğrencilerin değişimini veya farkın nedenini tek başına göstermez.', ref: '2.2 Literatür Tarama · Tablo 2.2' }
   ]
 };

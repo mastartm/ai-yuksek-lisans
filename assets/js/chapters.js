@@ -51,13 +51,48 @@
   /* Giriş sayfası: ders kartları, tıklayınca dersin bölüm listesine gider */
   var coursesBox = document.getElementById('courses');
   if (coursesBox) {
+    var icons = {
+      'yapay-zeka-temelleri': 'M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10',
+      'makine-ogrenmesi': 'M2 21L22 3 M4 11h2v2H4z M12 5h2v2h-2z M13 15h2v2h-2z M19 10h2v2h-2z',
+      'goruntu-isleme': 'M3 3h18v18H3z M3 17l6-6 5 5 3-3 4 4 M15 7h2v2h-2z',
+      'veri-bilimi': 'M3 3v18h18 M7 17v-5h3v5z M15 17V6h3v11z',
+      'arastirma-yontemleri': 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10l2 2 4-4'
+    };
+    var entries = [];
+    function fold(s) {
+      return s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
     C.forEach(function (c) {
+      c.chapters.forEach(function (x) {
+        if (x[2]) entries.push({ course: c, chapter: x, key: fold(c.title + ' ' + x[1]) });
+      });
       var ready = c.chapters.filter(function (x) { return x[2]; }).length;
       var a = document.createElement('a'); a.className = 'card'; a.href = c.slug + '/index.html';
-      a.innerHTML = '<div class="num">DERS</div><h3>' + c.title + '</h3><p>' + c.blurb + '</p>' +
+      a.innerHTML = '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24"><path d="' + icons[c.slug] + '"/></svg><h3>' + c.title + '</h3><p>' + c.blurb + '</p>' +
         '<span class="tag' + (ready ? '' : ' soon') + '">' + ready + ' / ' + c.chapters.length + ' bölüm hazır</span>';
       coursesBox.appendChild(a);
     });
+    document.getElementById('catalog-count').textContent = 'Yüksek lisans · ' + C.length + ' ders · ' + entries.length + ' bölüm';
+    var input = document.getElementById('lookup');
+    var results = document.getElementById('results');
+    function search() {
+      var query = fold(input.value.trim());
+      var words = query.split(/\s+/);
+      coursesBox.hidden = !!query;
+      results.textContent = '';
+      if (query) entries.forEach(function (entry) {
+        if (!words.every(function (w) { return entry.key.indexOf(w) !== -1; })) return;
+        var x = entry.chapter;
+        var c = entry.course;
+        results.appendChild(row(c.slug + '/bolum-' + x[0] + '.html', x[0], c.title + ' · ' + x[1], true));
+      });
+      var count = results.childElementCount;
+      results.hidden = !count;
+      document.getElementById('matches').textContent = !query ? '' :
+        (count ? count + ' bölüm bulundu' : 'Bölüm bulunamadı. Daha kısa bir başlık dene.');
+    }
+    input.addEventListener('input', search);
+    window.addEventListener('pageshow', search);
   }
 
   /* Ders sayfası: tüm bölümler tek liste */

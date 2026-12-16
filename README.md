@@ -20,6 +20,9 @@ Beş dersin tamamı baştan sona hazır: Makine Öğrenmesi ve Görüntü İşle
 
 ## Özellikler
 
+- **Bölüm arama** — Ana sayfada ders ve bölüm adlarını birlikte ara. Örneğin `goruntu isleme histogram` yazabilirsin.
+- **Uygulamalar** — [4N1K ile makale özeti çıkarma](arastirma-yontemleri/bolum-2.html#6) ve [SNOMED CT, Wikidata ve Cyc karşılaştırması](yapay-zeka-temelleri/bolum-4.html#7).
+
 - **Slaytlar:** ok tuşları, alttaki Önceki / Sonraki düğmeleri ve içindekiler menüsüyle gezilir. Her bölümün başında "Büyük resim" şeması bulunur.
 - **Etkileşimli araçlar:** kurcalanabilen laboratuvarlar, simülasyonlar ve çizimler (arama algoritmaları haritası, 8-bulmaca, FIND-S ve ADAY-ELEME, karar ağacı büyütme, bayır inişi ve polinom uyumu, histogram ve nokta işlemleri, bağlı bileşen bulma, eksik veri simülatörü, eksen kırpma ve PCA, kalıtım ve istisna, SVM aralığı ve XOR, filtre laboratuvarı, Bayes güncellemesi ve p-değeri, ileri/geri zincirleme, çözümleme ve naive Bayes, tanı testi ve MAP, frekans filtreleri, ambar–göl ve yeniden tanımlama riski, Cronbach alfa, örnekleme ve örneklem büyüklüğü, seçkisizlik simülasyonu, entropi ve Gini bölünmesi, ağaç derinliği ve aşırı uyum, saldırgan örnek ve veri önyargısı, bilgi balonu, qubit ve 2ⁿ genlik, otonom aracın durma mesafesi, quorum (W + R > N), MapReduce sözcük sayımı, bias–variance ve boyutluluk laneti, Ridge/Lasso/ElasticNet, adalet ölçütleri ve daha fazlası).
 - **Laboratuvar çerçevesi:** 4. bölümden itibaren her etkileşimli aracın başında “ne yapacaksın / ne göreceksin / ne anlamalısın”, açılır bir terimler listesi ve verinin kaynağı (ders notundaki hangi örneğe dayandığı ya da sanal olduğu) yazılıdır.
