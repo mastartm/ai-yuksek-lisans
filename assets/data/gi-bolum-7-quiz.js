@@ -92,6 +92,21 @@ window.QUIZ_GI_7 = {
       explain: 'Sobel Y ise yatay kenarları bulur.', ref: '7.3.7 Sobel ve Prewitt Filtresi' },
     { topic: 'Sınır', q: 'Kırpma (crop) yönteminde N×M görüntü k×k çekirdekle filtrelenince çıktı boyutu ne olur?',
       options: ['(N − k + 1) × (M − k + 1)', 'N × M', '(N + k) × (M + k)', 'k × k'], correct: 0,
-      explain: 'Kenar pikselleri işlem dışı bırakılır.', ref: '7.4 Görüntü Sınırlarında Filtreleme (Border Handling)' }
+      explain: 'Kenar pikselleri işlem dışı bırakılır.', ref: '7.4 Görüntü Sınırlarında Filtreleme (Border Handling)' },
+    { topic: 'Türev', q: 'Merkezî farkın ağırlıkları (sol, merkez, sağ) hangisidir?',
+      options: ['−0,5, 0, 0,5', '0, −1, 1', '−1, 1, 0', '1, −2, 1'], correct: 0,
+      explain: 'Merkezî fark (f(u+1) − f(u−1)) / 2’dir; ileri ve geri farkın ortalamasıdır.', ref: 'Ders 7 sunumu: İleri, Geri ve Merkezî Fark' },
+    { topic: 'Türev', q: 'Türev çekirdeklerinin ağırlık toplamı neden 0’dır?',
+      options: ['Parlaklığın değişmediği düz bölgede sonuç 0 çıksın diye', 'Görüntünün genel parlaklığı korunsun diye', 'Çıktı daha bulanık olsun diye', 'Çekirdek daha küçük olsun diye'], correct: 0,
+      explain: 'Toplamı 0 olan çekirdek yalnızca değişime cevap verir. Parlaklığı koruyan çekirdeklerin toplamı ise 1’dir.', ref: 'Ders 7 sunumu: İleri, Geri ve Merkezî Fark' },
+    { topic: 'Roberts/Pusula', q: 'Roberts operatörü için hangisi doğrudur?',
+      options: ['2×2 çekirdekle çapraz farklara bakar; hızlı ama gürültüye çok duyarlıdır', '3×3 çekirdekle yumuşatma yapar', 'İkinci türeve dayanır ve yön bağımsızdır', 'Tuz-biber gürültüsünü silmek için kullanılır'], correct: 0,
+      explain: 'Çekirdeğinde yumuşatma yoktur; bu yüzden gürültü doğrudan sonuca geçer.', ref: 'Ders 7 sunumu: Roberts Operatörü' },
+    { topic: 'Roberts/Pusula', q: 'Pusula (compass) operatöründe kenarın gücü ve yönü nasıl bulunur?',
+      options: ['Güç 8 cevabın en büyüğüdür; yönü o cevabı veren çekirdek söyler', 'Güç 8 cevabın ortalamasıdır; yön bulunamaz', 'Güç en küçük cevaptır; yön her zaman 0°’dir', 'Yalnızca yatay ve dikey cevap toplanır'], correct: 0,
+      explain: 'Aynı çekirdek 45°’lik adımlarla döndürülerek 8 yön için ayrı cevap alınır.', ref: 'Ders 7 sunumu: Pusula (Compass) Operatörleri' },
+    { topic: 'Medyan', q: 'Ağırlıklı medyanda merkez pikseli üç kez saymak ne sağlar?',
+      options: ['İnce ayrıntıların daha iyi korunmasını', 'Filtrenin doğrusal olmasını', 'Penceredeki en büyük değerin seçilmesini', 'Sıralamaya gerek kalmamasını'], correct: 0,
+      explain: 'Merkez değeri ortancaya yaklaşır; ince çizgi gibi ayrıntılar normal medyandakinden daha az silinir.', ref: 'Ders 7 sunumu: Min, Max ve Ağırlıklı Medyan' }
   ]
 };

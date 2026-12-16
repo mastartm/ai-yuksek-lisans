@@ -133,4 +133,34 @@
     }
     b1.addEventListener('click', run); run();
   }
+
+  /* ---------- AR-3: zaman serisi deseni (üç senaryoda da O5 - O4 = 9) ---------- */
+  var zl = $('zamanlab');
+  if (zl) {
+    var ZS = [
+      { ad: 'Kalıcı sıçrama', y: [50, 51, 50, 51, 60, 61, 60, 61], not: '<b>İşlemin etkisiyle uyumlu.</b> Önce kararlı, işlemle birlikte belirgin artış, sonra yeni düzey korunuyor.' },
+      { ad: 'Zaten artıyordu', y: [24, 33, 42, 51, 60, 69, 78, 87], not: '<b>İşleme bağlanamaz.</b> Puan her ölçümde zaten 9 artıyordu; işlem eğimi değiştirmedi. Bu, olgunlaşma gibi bir gidişe benzer.' },
+      { ad: 'Geçici sıçrama', y: [50, 51, 50, 51, 60, 55, 51, 50], not: '<b>Kalıcı etki yok.</b> İlk ölçümde artış var, sonra eski düzeye dönüyor. Tek sontest yapılsaydı program başarılı sanılırdı.' }
+    ];
+    var zi = 0, zTek = false, zb = el('div', 'chips'), zs = el('div', 'scroll-x'), zm = el('div', 'metrics'), zn = el('div', 'callout idea');
+    ZS.forEach(function (s, k) { var b = el('button', 'chip', s.ad); b.type = 'button'; b.addEventListener('click', function () { zi = k; zDraw(); }); zb.appendChild(b); });
+    var zt = el('button', 'chip', 'Yalnızca O₄ ve O₅’i göster'); zt.type = 'button'; zt.addEventListener('click', function () { zTek = !zTek; zDraw(); }); zb.appendChild(zt);
+    [zb, zs, zm, zn].forEach(function (e) { zl.appendChild(e); });
+    var zDraw = function () {
+      var s = ZS[zi], X = function (k) { return 60 + k * 62; }, Y = function (v) { return 210 - v * 1.9; };
+      Array.prototype.forEach.call(zb.children, function (b, k) { b.setAttribute('aria-pressed', String(k === 3 ? zTek : k === zi)); });
+      zs.innerHTML = '';
+      var g = svgEl('svg', { viewBox: '0 0 540 245', 'class': 'diagram', role: 'img', 'aria-label': 'Zaman serisi grafiği: ' + s.ad }, zs);
+      [0, 50, 100].forEach(function (v) { svgEl('line', { x1: 40, x2: 520, y1: Y(v), y2: Y(v), style: 'stroke:var(--line)' }, g); var t = svgEl('text', { x: 10, y: Y(v) + 4, 'class': 'd-sm' }, g); t.textContent = v; });
+      svgEl('line', { x1: X(3.5), x2: X(3.5), y1: 20, y2: 210, style: 'stroke:var(--warn);stroke-width:2;stroke-dasharray:5 4' }, g);
+      var xt = svgEl('text', { x: X(3.5) + 6, y: 30, 'class': 'd-txt' }, g); xt.textContent = 'X (işlem)';
+      var idx = zTek ? [3, 4] : [0, 1, 2, 3, 4, 5, 6, 7];
+      svgEl('polyline', { points: idx.map(function (k) { return X(k) + ',' + Y(s.y[k]); }).join(' '), style: 'fill:none;stroke:var(--brand);stroke-width:3' }, g);
+      idx.forEach(function (k) { svgEl('circle', { cx: X(k), cy: Y(s.y[k]), r: 5, style: 'fill:var(--brand)' }, g); var v = svgEl('text', { x: X(k), y: Y(s.y[k]) - 11, 'class': 'd-sm d-c' }, g); v.textContent = s.y[k]; var o = svgEl('text', { x: X(k), y: 232, 'class': 'd-sm d-c' }, g); o.textContent = 'O' + '₁₂₃₄₅₆₇₈'.charAt(k); });
+      var ort = function (a) { return (a.reduce(function (p, q) { return p + q; }, 0) / a.length).toFixed(1).replace('.', ','); };
+      zm.innerHTML = '<div class="metric"><b>' + (s.y[4] - s.y[3]) + ' puan</b>O₅ − O₄ farkı</div>' + (zTek ? '' : '<div class="metric"><b>' + ort(s.y.slice(0, 4)) + '</b>işlem öncesi ortalama</div><div class="metric"><b>' + ort(s.y.slice(4)) + '</b>işlem sonrası ortalama</div>');
+      zn.innerHTML = zTek ? '<b>Üç senaryo burada birbirinin aynısı.</b> İki ölçümle hangisinde olduğunu bilemezsin; düğmeyi kapatıp serinin tamamına bak.' : s.not;
+    };
+    zDraw();
+  }
 })();

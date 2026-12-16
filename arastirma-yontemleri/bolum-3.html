@@ -179,6 +179,56 @@
   </div>
 </section>
 
+<section class="slide" data-title="Zaman serisi deseni">
+  <div class="panel">
+    <div class="kicker">Yarı deneysel · dene</div>
+    <h2>Zaman serisi: tek fotoğraf yerine film çek</h2>
+    <p>Yarı deneysel desenlerin ikinci türüdür. Aynı grup, işlemden <b>önce</b> ve <b>sonra</b> aynı araçla <b>birçok kez</b> ölçülür. Sonuç bir çizgi grafiğinde okunur: yatay eksen zaman, dikey eksen bağımlı değişkendir.</p>
+    <p class="big-quote mono" style="font-size:1.05rem">O₁ O₂ O₃ O₄ &nbsp;X&nbsp; O₅ O₆ O₇ O₈</p>
+    <p>İşlemin etkili olduğunu düşünmek için üç şey birlikte aranır: işlemden önce <b>kararlı</b> bir gidiş, işlemle birlikte <b>belirgin</b> bir değişim ve sonraki ölçümlerde bu yeni düzeyin <b>korunması</b>.</p>
+    <div class="lab-frame">
+      <b>Bu laboratuvarda</b>
+      <ul>
+        <li><b>Ne yapacaksın:</b> Üç senaryo arasında geçiş yap; istersen yalnızca O₄ ve O₅’i göster.</li>
+        <li><b>Ne göreceksin:</b> Sekiz ölçümün çizgisi, işlemin yapıldığı an ve O₅ − O₄ farkı görünür.</li>
+        <li><b>Ne anlamalısın:</b> Üç senaryoda da O₅ − O₄ aynıdır. İşlemin etkisini ayırt ettiren şey tek fark değil, serinin tamamıdır.</li>
+      </ul>
+      <details><summary>Terimler</summary><dl><dt>O</dt><dd>Ölçüm. Alt sayı, ölçümün sırasıdır.</dd><dt>X</dt><dd>İşlem (uygulanan program).</dd><dt>Olgunlaşma</dt><dd>Deneklerin zamanla kendiliğinden değişmesi.</dd></dl></details>
+      <p class="lab-src">Desenin şeması 11. hafta ders sunumuna dayanır. Puanlar bu site için üretilmiştir.</p>
+    </div>
+    <div class="lab" id="zamanlab"></div>
+    <div class="callout real"><b>Gerçek hayat: Ders motivasyonu programı (ders sunumundaki örnek)</b>Motivasyon beş hafta boyunca her hafta ölçülür, program uygulanır, beş hafta daha ölçülür. Eğri tam program haftasında kırılıyorsa etki yorumu güçlenir.</div>
+    <div class="callout idea"><b>Sınırı</b>Olgunlaşma gibi yavaş gidişler seride görülür. Ama kontrol grubu yoksa işlemle <b>aynı anda</b> olan başka bir olay (ör. sınav takviminin değişmesi) dışlanamaz; kesin neden-sonuç kurulamaz. Kontrol grubu eklenmiş biçimi bu yüzden daha güçlüdür.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Faktöriyel desenler">
+  <div class="panel">
+    <div class="kicker">Birden çok bağımsız değişken</div>
+    <h2>Faktöriyel desen: “hangisi?” değil, “kimde hangisi?”</h2>
+    <p>Faktöriyel desende <b>iki ya da daha fazla bağımsız değişkenin</b> (faktörün) etkisi aynı çalışmada sınanır. Her faktörün tek başına etkisine <b>temel etki</b>, birinin etkisinin ötekine göre değişmesine <b>ortak etki (etkileşim)</b> denir.</p>
+    <div class="scroll-x"><table class="cmp">
+      <thead><tr><th>Tür</th><th>Kim, hangi koşulda?</th><th>Örnek</th><th>Dikkat</th></tr></thead>
+      <tbody>
+        <tr><td><b>Gruplar arası</b></td><td>Her koşulda farklı katılımcılar var.</td><td>Öğretim yöntemi × sınıf düzeyi: 2 × 2 = 4 ayrı grup</td><td>Grup sayısı, faktör düzeylerinin çarpımı kadar artar.</td></tr>
+        <tr><td><b>Gruplar içi</b></td><td>Aynı katılımcılar bütün koşullardan geçer.</td><td>Aynı öğrenciler hem geleneksel hem iş birlikli yöntemle ders görür.</td><td>Bireysel farklar karışmaz; ama sıra ve yorgunluk etkisi olabilir.</td></tr>
+        <tr><td><b>Karışık</b></td><td>En az bir faktör gruplar arası, en az biri gruplar içidir.</td><td>Yöntem (deney / kontrol) × zaman (öntest, sontest, izleme)</td><td>Eğitim araştırmalarında sık kullanılır.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Etkileşim neden önemli?</h3>
+    <div class="scroll-x"><table class="cmp">
+      <thead><tr><th>Ortalama puan</th><th>9. sınıf</th><th>12. sınıf</th><th>Yöntem ortalaması</th></tr></thead>
+      <tbody>
+        <tr><td><b>Yöntem A</b></td><td>60</td><td>80</td><td>70</td></tr>
+        <tr><td><b>Yöntem B</b></td><td>70</td><td>70</td><td>70</td></tr>
+      </tbody>
+    </table></div>
+    <p>Yalnızca son sütuna bakarsan iki yöntem eşittir. Oysa A yöntemi 12. sınıfta 10 puan önde, 9. sınıfta 10 puan geridedir. Yöntemin temel etkisi yok, <b>etkileşim var</b>. (Sayılar bu site için üretildi; gerçek çalışmada farkın anlamlılığı ayrıca sınanır.)</p>
+    <div class="callout real"><b>Gerçek hayat: İngilizce öğretimi (ders sunumundaki örnek)</b>Bir grup drama ile, diğeri probleme dayalı öğretimle İngilizce öğrenir; sonuçlar cinsiyete göre de ayrılır. Böylece hem yöntemin etkisi hem de yöntemin etkisinin cinsiyete göre değişip değişmediği tek çalışmada görülür.</div>
+    <div class="callout idea"><b>Karıştırma</b>“Faktöriyel” olmak seçkisizlikle ilgili değildir; kaç bağımsız değişken olduğunu söyler. Cinsiyet ya da sınıf düzeyi gibi bir faktöre kişiler seçkisiz atanamaz; bu faktör için neden-sonuç yorumu yapılmaz.</div>
+  </div>
+</section>
+
 <section class="slide" data-title="Bölüm özeti">
   <div class="panel">
     <div class="kicker">Özet</div>
@@ -192,7 +242,8 @@
         <tr><td>Korelasyonel</td><td>Müdahale yok; keşfedici ve yordayıcı; korelasyon ≠ nedensellik</td></tr>
         <tr><td>Nedensel karşılaştırmalı</td><td>Olmuş durumun nedeni; gruplar doğal oluşur; araştırmacı müdahale etmez</td></tr>
         <tr><td>Deneysel</td><td>Karşılaştırma, manipülasyon, seçkisizlik, dışsal değişken kontrolü</td></tr>
-        <tr><td>Desenler</td><td>Zayıf (seçkisiz yok), gerçek (seçkisiz atama), yarı deneysel (atama yok, eşleştirme)</td></tr>
+        <tr><td>Desenler</td><td>Zayıf (seçkisiz yok), gerçek (seçkisiz atama), yarı deneysel (atama yok; eşleştirme ya da zaman serisi)</td></tr>
+        <tr><td>Faktöriyel</td><td>İki ya da daha çok bağımsız değişken; gruplar arası, gruplar içi, karışık; temel etki ve etkileşim</td></tr>
       </tbody>
     </table></div>
     <p>Quiz sırada; yanlışlarda doğru cevap ve ders notundaki başlık gösterilir.</p>

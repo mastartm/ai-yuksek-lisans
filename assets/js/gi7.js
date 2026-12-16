@@ -1,4 +1,4 @@
-/* Görüntü İşleme · Bölüm 7: çekirdek (kernel) gezgini, kenar işleme yöntemleri, medyan ile ortalama ve işlem maliyeti.
+/* Görüntü İşleme · Bölüm 7: çekirdek (kernel) gezgini, kenar işleme yöntemleri, medyan ile ortalama, işlem maliyeti ve pusula operatörü.
    Görüntü ve sayılar bu site için üretilmiştir (32×32 sentetik sahne). */
 (function () {
   'use strict';
@@ -123,6 +123,32 @@
       var d = m * m * k * k, s = m * m * 2 * k, med = m * m * k * k * Math.log2(k * k);
       info.innerHTML = '<div class="metric"><b>' + d.toLocaleString('tr-TR') + '</b>doğrudan konvolüsyon: M·N·k²</div><div class="metric"><b>' + s.toLocaleString('tr-TR') + '</b>ayrılabilir Gauss: M·N·2k</div><div class="metric"><b>' + Math.round(med).toLocaleString('tr-TR') + '</b>medyan (sıralamalı): M·N·k²·log₂(k²)</div><div class="metric"><b>' + fx(d / s, 1) + ' kat</b>ayrılabilirlikle kazanç (k²/2k = k/2)</div>';
       note.innerHTML = 'Çekirdek büyüdükçe doğrudan konvolüsyonun maliyeti k² ile artar; ayrılabilir filtre (önce satırlar, sonra sütunlar) yalnızca 2k ile artar. Medyan, sıralama gerektirdiği için ek bir log çarpanı taşır. Bu sayılar işlem sayısının mertebesidir, ölçülmüş süre değildir.';
+    }
+    draw();
+  })();
+
+  /* ---------- 5) Pusula operatörü: 8 yön ---------- */
+  (function compassLab() {
+    var root = document.getElementById('pusulalab');
+    if (!root) return;
+    var OK = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
+    var B = [[[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], [[-2, -1, 0], [-1, 0, 1], [0, 1, 2]], [[-1, -2, -1], [0, 0, 0], [1, 2, 1]], [[0, -1, -2], [1, 0, -1], [2, 1, 0]]];
+    var KS = B.concat(B.map(function (k) { return k.map(function (r) { return r.map(function (v) { return v ? -v : 0; }); }); }));
+    var iA = sl(root, 'pya', 'Parlaklığın arttığı yön', 0, 315, 45, 45, draw), iF = sl(root, 'pyf', 'Açık − koyu farkı', 10, 150, 10, 150, draw);
+    var tb = el('div', 'scroll-x'); root.appendChild(tb);
+    var tr = el('div', 'scroll-x'); root.appendChild(tr);
+    var info = el('div', 'metrics'); root.appendChild(info);
+    var note = el('div', 'callout idea'); root.appendChild(note);
+    function draw() {
+      var a = +iA.value, f = +iF.value, t = a * Math.PI / 180, P = [], i, j;
+      document.getElementById('pyao').textContent = a + '° ' + OK[a / 45]; document.getElementById('pyfo').textContent = f;
+      for (i = -1; i <= 1; i++) { P.push([]); for (j = -1; j <= 1; j++) { var d = j * Math.cos(t) + i * Math.sin(t); P[i + 1].push(125 + (d > 0.01 ? f / 2 : d < -0.01 ? -f / 2 : 0)); } }
+      var R = KS.map(function (k) { var s = 0; k.forEach(function (r, y) { r.forEach(function (v, x) { s += v * P[y][x]; }); }); return s; });
+      var m = Math.max.apply(null, R), b = R.indexOf(m);
+      tb.innerHTML = '<table class="cmp" style="width:auto;min-width:0"><caption style="text-align:left">3×3 görüntü parçası</caption><tbody>' + P.map(function (r) { return '<tr>' + r.map(function (v) { return '<td class="mono" style="background:rgb(' + v + ',' + v + ',' + v + ');color:' + (v > 120 ? '#000' : '#fff') + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      tr.innerHTML = '<table class="cmp"><thead><tr><th>Yön</th><th>Çekirdek (satır satır)</th><th>Cevap</th></tr></thead><tbody>' + KS.map(function (k, n) { return '<tr' + (n === b ? ' style="background:var(--ok-soft)"' : '') + '><td>' + n * 45 + '° ' + OK[n] + '</td><td class="mono">' + k.map(function (r) { return r.join(' '); }).join(' | ').replace(/-/g, '−') + '</td><td>' + (n === b ? '<b>' + R[n] + ' ← en büyük</b>' : R[n]) + '</td></tr>'; }).join('') + '</tbody></table>';
+      info.innerHTML = '<div class="metric"><b>' + m + '</b>kenar gücü (en büyük cevap)</div><div class="metric"><b>' + b * 45 + '° ' + OK[b] + '</b>bulunan yön</div>';
+      note.innerHTML = 'Karşılıklı çekirdekler (ör. 0° ile 180°) birbirinin eksilisi olduğu için cevapları da öyledir. Bu yüzden pratikte dört çekirdeği hesaplayıp işarete bakmak yeter.';
     }
     draw();
   })();

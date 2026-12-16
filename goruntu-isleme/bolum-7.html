@@ -140,6 +140,9 @@
         <tr><td>İmpuls gürültüsüne yüksek direnç. Kenar bilgisini korur. Aykırı değerleri etkili süzer. Doğrusal olmayan gürültü türlerine uygundur.</td><td>Yüksek hesaplama maliyeti (sıralama). Gauss gürültüsü için en uygun değildir. İnce çizgi ve ayrıntı kaybı riski. Tekrarlı uygulamada görüntü değişir.</td></tr>
       </tbody>
     </table></div>
+    <h3>Akrabaları: min, max ve ağırlıklı medyan</h3>
+    <p><b>Min</b> filtresi penceredeki en küçük değeri alır: tek tük beyaz noktaları siler, koyu bölgeleri büyütür. <b>Max</b> bunun tersini yapar. <b>Ağırlıklı medyanda</b> ise bazı komşular birden çok kez sayılır; merkeze ağırlık vermek ince ayrıntıyı korur.</p>
+    <p>Örnek (sayılar bu site için seçildi): içinden ince parlak bir çizgi geçen pencere [10, 12, 90, 11, <b>80</b>, 85, 10, 88, 13]. Normal medyan 13 çıkar, yani çizgi silinir. Merkezdeki 80 üç kez sayılırsa dizi [10, 10, 11, 12, 13, <b>80</b>, 80, 80, 85, 88, 90] olur; medyan 80’dir ve çizgi korunur.</p>
     <div class="callout real"><b>Gerçek hayat: Kullanım alanları (ders notundaki örnek)</b>Tuz-biber gürültüsü temizleme, tıbbi görüntülerde yapı koruma, astronomi görüntülerinde kozmik ışın temizleme, OCR öncesi doküman temizleme ve parmak izi görüntülerinde gürültü giderme.</div>
   </div>
 </section>
@@ -185,6 +188,36 @@
     </table></div>
     <div class="callout idea"><b>Kesim frekansı</b>Alçak geçiren filtrelerde kesim frekansı filtrenin etkinlik sınırını belirler. Bu filtrelerin gürültü giderme başarısı gürültü türüne bağlıdır; bazı durumlarda medyan gibi alternatifler daha başarılıdır.</div>
     <div class="callout real"><b>Gerçek hayat: Hareket bulanıklığı ve kamera titremesi (ders notundaki örnek)</b>Alçak geçiren filtreler hareket bulanıklığı simülasyonunda, atmosferik türbülans modellemede ve kamera titreşimi telafisinde de anılır.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Kenar ve türev">
+  <div class="panel">
+    <div class="kicker">Kenar bulmanın temeli</div>
+    <h2>Pikseller arasında türev nasıl alınır?</h2>
+    <p>Kenar, parlaklığın hızla değiştiği yerdir; değişimi de türev ölçer. Ama görüntü sürekli bir eğri değil, yan yana duran sayılardır. Bu yüzden türev yerine <b>komşu piksellerin farkı</b> kullanılır:</p>
+    <div class="scroll-x"><table class="cmp">
+      <thead><tr><th>Fark</th><th>Formül</th><th>Ağırlıklar (sol, merkez, sağ)</th></tr></thead>
+      <tbody>
+        <tr><td><b>İleri fark</b></td><td class="mono">f(u+1) − f(u)</td><td class="mono">0, −1, 1</td></tr>
+        <tr><td><b>Geri fark</b></td><td class="mono">f(u) − f(u−1)</td><td class="mono">−1, 1, 0</td></tr>
+        <tr><td><b>Merkezî fark</b></td><td class="mono">(f(u+1) − f(u−1)) / 2</td><td class="mono">−0,5, 0, 0,5</td></tr>
+      </tbody>
+    </table></div>
+    <p>Merkezî fark, ileri ve geri farkın ortalamasıdır. Üçünün de ağırlık toplamı <b>0</b>’dır: düz bölgede sonuç 0 çıkar.</p>
+    <h3>Bir satır üzerinde dene</h3>
+    <p>Koyudan açığa geçen bir satır: 50, 50, 50, 120, 200, 200, 200 (sayılar bu site için seçildi).</p>
+    <div class="scroll-x"><table class="cmp">
+      <thead><tr><th>Piksel değeri</th><th>50</th><th>50</th><th>120</th><th>200</th><th>200</th></tr></thead>
+      <tbody>
+        <tr><td>İleri fark</td><td>0</td><td>70</td><td>80</td><td>0</td><td>0</td></tr>
+        <tr><td>Geri fark</td><td>0</td><td>0</td><td>70</td><td>80</td><td>0</td></tr>
+        <tr><td><b>Merkezî fark</b></td><td>0</td><td>35</td><td><b>75</b></td><td>40</td><td>0</td></tr>
+        <tr><td>İkinci türev: f(u+1) − 2f(u) + f(u−1)</td><td>0</td><td>70</td><td>10</td><td>−80</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <p>(Tabloda satırın ilk ve son pikseli yok, çünkü birer komşuları eksik.) Birinci türev kenarda <b>tepe</b> yapar; ikinci türev kenardan geçerken <b>işaret değiştirir</b>. Sobel ve Prewitt birinci fikri, Laplace ikinci fikri kullanır.</p>
+    <div class="callout real"><b>Gerçek hayat: Yokuşu adımla ölçmek</b>Yürürken eğimi bilmek için bir adım önündeki ve bir adım arkandaki yüksekliği karşılaştırırsın. Yalnızca öne bakmak ileri fark, yalnızca arkaya bakmak geri fark, ikisini birden kullanmak merkezî farktır.</div>
   </div>
 </section>
 
@@ -245,6 +278,35 @@
     </div>
     <div class="lab" id="kernlab"></div>
     <div class="callout real"><b>Gerçek hayat: Kullanım alanları (ders notundaki örnek)</b>Yatay ve dikey kenar algılama, kenar haritalama, OCR ön işlemleri, şablon eşleme için özellik çıkarımı, gerçek zamanlı video işleme, endüstriyel muayene, otonom araç görme sistemleri, tıbbi görüntü ve uydu görüntü işleme.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Roberts ve pusula">
+  <div class="panel">
+    <div class="kicker">Diğer kenar operatörleri · dene</div>
+    <h2>En küçük çekirdek ve sekiz yöne bakan çekirdek</h2>
+    <h3>Roberts: 2×2, çapraz fark</h3>
+    <p>Roberts operatörü iki küçük çekirdekle iki <b>çapraz</b> yöndeki farka bakar:</p>
+    <div class="scroll-x"><table class="cmp">
+      <thead><tr><th>D₁</th><th>D₂</th></tr></thead>
+      <tbody><tr><td class="mono">&nbsp;0 &nbsp; 1<br>−1 &nbsp; 0</td><td class="mono">−1 &nbsp; 0<br>&nbsp;0 &nbsp; 1</td></tr></tbody>
+    </table></div>
+    <p>Örnek: sol sütunu 50, sağ sütunu 200 olan 2×2 parçada D₁ = 200 − 50 = 150, D₂ = 200 − 50 = 150 ve kenar gücü √(150² + 150²) ≈ 212 olur. Çok hızlıdır; ama içinde hiç yumuşatma olmadığı için <b>gürültüye çok duyarlıdır</b>.</p>
+    <h3>Pusula operatörleri: 8 yönü tek tek sor</h3>
+    <p>Pusula (compass) operatörlerinde aynı çekirdek <b>45°’lik adımlarla</b> döndürülür ve 8 çekirdek elde edilir. Her pikselde sekizi de uygulanır: <b>en büyük cevap</b> kenarın gücünü, o cevabı veren çekirdek de <b>yönünü</b> söyler.</p>
+    <div class="lab-frame">
+      <b>Bu laboratuvarda</b>
+      <ul>
+        <li><b>Ne yapacaksın:</b> Parlaklığın arttığı yönü 45°’lik adımlarla çevir; istersen açık ve koyu arasındaki farkı küçült.</li>
+        <li><b>Ne göreceksin:</b> 3×3 görüntü parçası ve sekiz çekirdeğin cevabı görünür; en büyük cevap işaretlenir.</li>
+        <li><b>Ne anlamalısın:</b> En büyük cevabı her zaman parlaklığın arttığı yöne bakan çekirdek verir. Ters yöndeki çekirdeğin cevabı aynı sayının eksilisidir. Fark küçülünce yön değişmez, yalnızca güç azalır.</li>
+      </ul>
+      <details><summary>Terimler</summary><dl><dt>Yön</dt><dd>Burada parlaklığın arttığı yön: 0° sağ, 90° aşağı. Kenar çizgisi bu yöne diktir.</dd><dt>Kenar gücü</dt><dd>Sekiz cevabın en büyüğü.</dd></dl></details>
+      <p class="lab-src">Sekiz çekirdek 7. ders sunumundaki döndürülmüş çekirdeklerdir. 3×3 görüntü parçası bu site için üretilmiştir.</p>
+    </div>
+    <div class="lab" id="pusulalab"></div>
+    <div class="callout real"><b>Gerçek hayat: Yüzeydeki çizik (ders sunumundaki örnekten)</b>Metal bir parçanın üstündeki çiziklerin ne yöne uzandığını bilmek istersen Sobel yatay ve dikey bileşenleri verir; pusula operatörü doğrudan sekiz yönden birini söyler.</div>
+    <div class="callout idea"><b>Sunum hakkında bir uyarı</b>Sunumda bu çekirdekler “Kirsch” adıyla geçer. Gösterilen sayılar ise döndürülmüş <b>Sobel</b> çekirdekleridir; bu biçim kaynaklarda genellikle <b>Robinson</b> pusula operatörü diye anılır, Kirsch’in kendi çekirdeği 5 ve −3 ağırlıklarını kullanır. Çalışma fikri ikisinde de aynıdır. Bu ayrım sunumda yok; sınavdan önce kaynakla doğrula.</div>
   </div>
 </section>
 
@@ -319,8 +381,9 @@
       <tbody>
         <tr><td>Filtreleme</td><td>Konvolüsyon: komşuların ağırlıklı toplamı; maliyet O(M·N·k²)</td></tr>
         <tr><td>Sınıflar</td><td>Uzamsal, frekans, morfolojik, adaptif, istatistiksel, lineer olmayan</td></tr>
-        <tr><td>Yumuşatma</td><td>Ortalama (eşit), Gauss (yakına çok ağırlık, σ), medyan (tuz-biber için, kenarı korur)</td></tr>
-        <tr><td>Kenar / ayrıntı</td><td>Yüksek geçiren (f − f<sub>LP</sub>), Laplace (2. türev, yön bağımsız, gürültüye duyarlı), Sobel/Prewitt (1. türev, yönlü)</td></tr>
+        <tr><td>Yumuşatma</td><td>Ortalama (eşit), Gauss (yakına çok ağırlık, σ), medyan (tuz-biber için, kenarı korur), ağırlıklı medyan (ince ayrıntıyı korur)</td></tr>
+        <tr><td>Kenar / ayrıntı</td><td>Yüksek geçiren (f − f<sub>LP</sub>), Laplace (2. türev, yön bağımsız, gürültüye duyarlı), Sobel/Prewitt (1. türev, yönlü), Roberts (2×2, çapraz), pusula (8 yön, en büyük cevap)</td></tr>
+        <tr><td>Kesikli türev</td><td>İleri, geri ve merkezî fark; ağırlık toplamı 0; 1. türev tepe yapar, 2. türev işaret değiştirir</td></tr>
         <tr><td>Sınır işleme</td><td>Kırpma, doldurma, uzatma, sarma, aynalama</td></tr>
         <tr><td>Öğrenilebilir filtre</td><td>CNN: katsayılar geri yayılımla öğrenilir; güçlü ama yorumlanması zor</td></tr>
       </tbody>

@@ -65,6 +65,21 @@ window.QUIZ_AR_3 = {
       explain: 'Aynı denekler üzerinde ölçümler yapıldığından farklı koşullardaki ölçümler yüksek düzeyde ilişkili olur; bu da güç artışı ve daha az denek ihtiyacı sağlar.', ref: '3.5.3.2 Gerçek Deneysel Desenler' },
     { topic: 'Desenler', q: 'Seçkisiz atama ya da denek eşleştirmesi mümkün olmadığında, hazır grupların eşleştirilmesine dayanan desen hangisidir?',
       options: ['Yarı deneysel eşleştirilmiş desen', 'Gerçek deneysel desen', 'Tek grup öntest–sontest', 'Zayıf desen'], correct: 0,
-      explain: 'Eşleştirilmiş desen, deneklerin değil hazır grupların eşleştirilmesine dayanır; ancak eşleştirme grupların denk olduğunu garanti etmez.', ref: '3.5.3.3 Yarı Deneysel Desenler' }
+      explain: 'Eşleştirilmiş desen, deneklerin değil hazır grupların eşleştirilmesine dayanır; ancak eşleştirme grupların denk olduğunu garanti etmez.', ref: '3.5.3.3 Yarı Deneysel Desenler' },
+    { topic: 'Desenler', q: 'Zaman serisi deseninde ölçümler nasıl yapılır?',
+      options: ['Aynı grup, işlemden önce ve sonra aynı araçla birçok kez ölçülür', 'Farklı gruplar yalnızca bir kez ölçülür', 'Yalnızca işlemden sonra tek ölçüm yapılır', 'Her ölçümde farklı bir araç kullanılır'], correct: 0,
+      explain: 'Şeması O₁ O₂ O₃ O₄ X O₅ O₆ O₇ O₈ biçimindedir; değişim çizgi grafiğinde izlenir.', ref: 'Hafta 11 sunumu: Zaman serisi desen' },
+    { topic: 'Desenler', q: 'Bir sınıfın puanı program öncesinde her hafta 9 puan artıyordu; programdan sonra da aynı hızla arttı. En doğru yorum hangisidir?',
+      options: ['Artış işleme bağlanamaz; aynı gidiş işlemden önce de vardı', 'Program her hafta 9 puan kazandırmıştır', 'Program puanları düşürmüştür', 'Kontrol grubu olmadığı için hiçbir ölçüm kullanılamaz'], correct: 0,
+      explain: 'Zaman serisinde işlemin etkisi için önceki gidişten belirgin bir sapma aranır. Burada eğim değişmemiştir.', ref: 'Hafta 11 sunumu: Zaman serisi desen' },
+    { topic: 'Faktöriyel', q: 'Bir deseni faktöriyel yapan nedir?',
+      options: ['İki ya da daha fazla bağımsız değişkenin etkisinin aynı çalışmada sınanması', 'Katılımcıların mutlaka seçkisiz atanması', 'Birden fazla öntest yapılması', 'Hiç bağımsız değişken olmaması'], correct: 0,
+      explain: 'Faktör, bağımsız değişkendir. Faktöriyel desen hem temel etkileri hem de ortak etkiyi (etkileşimi) sınamaya izin verir.', ref: 'Hafta 11 sunumu: Faktöriyel desenler' },
+    { topic: 'Faktöriyel', q: 'Öğretim yöntemi (deney / kontrol) gruplar arası, zaman (öntest / sontest / izleme) gruplar içi ise desen hangisidir?',
+      options: ['Karışık desen', 'Gruplar arası faktöriyel desen', 'Gruplar içi faktöriyel desen', 'Statik grup karşılaştırmalı desen'], correct: 0,
+      explain: 'Karışık desende en az bir faktör gruplar arası, en az bir faktör gruplar içidir.', ref: 'Hafta 11 sunumu: Karışık desen' },
+    { topic: 'Faktöriyel', q: 'Aynı öğrencilerin bütün koşullardan geçtiği gruplar içi desenin başlıca sınırlılığı nedir?',
+      options: ['Sıra ve yorgunluk etkisi görülebilmesi', 'Bireysel farkların sonuca daha çok karışması', 'Her koşul için ayrı grup gerekmesi', 'Yalnızca tek bir ölçüm yapılabilmesi'], correct: 0,
+      explain: 'Aynı kişiler karşılaştırıldığı için bireysel farklar karışmaz; ama önce yaşanan koşul sonrakini etkileyebilir.', ref: 'Hafta 11 sunumu: Gruplar içi faktöriyel desen' }
   ]
 };
