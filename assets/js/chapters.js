@@ -93,6 +93,12 @@
           tag.classList.add('passed');
         } else if (x[2]) tag.textContent = 'Başla';
         if (state && Array.isArray(state.seen) && Number.isInteger(state.slide) && state.slide > 0) {
+          // Özetten önce eklenen örnek, eski özet ve quiz konumlarını bir slayt kaydırdı.
+          var previousTotals = [0,12,14,14,12,11,9,13,10,10,11,13,11,10,11];
+          if (codes[slug] === 'ml' && state.total === previousTotals[x[0]]) {
+            state.total++;
+            if (state.last === 'Bölüm özeti' || state.last === 'Quiz') state.slide++;
+          }
           var info = document.createElement('small');
           info.textContent = state.seen.length + '/' + state.total + ' slayt görüldü';
           item.querySelector('.rt').appendChild(info);

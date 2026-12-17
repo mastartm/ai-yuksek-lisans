@@ -5,7 +5,7 @@ no: 2
 title: Kavram Öğrenme
 quiz: QUIZ_ML_2
 quiz_file: ml-bolum-2-quiz.js
-scripts: ml2.js
+scripts: ml2.js ml-examples.js
 -->
 <section class="slide" data-title="Başlangıç">
   <div class="panel">
@@ -208,6 +208,19 @@ scripts: ml2.js
     <p>Yani bağlaçlı uzay 65.536 kavramın yalnızca 82’sini ifade eder: <b>çok önyargılı</b> bir uzay. Her kümeyi ifade eden uzaya geçince hedef kavram kesin içeride olur; ama artık S, “gördüğün pozitiflerin birleşimi”, G de “gördüğün negatiflerin dışındakiler” olur. Görmediğin her örnek için hipotezlerin tam yarısı “evet”, yarısı “hayır” der. Genelleme yapamazsın.</p>
     <div class="callout idea"><b>Ders</b>Hedef kavram hakkında hiçbir ön varsayımı olmayan bir öğrenicinin, görülmemiş örnekleri sınıflandırmak için rasyonel bir temeli yoktur. Önyargı, öğrenmenin bir kusuru değil, genellemenin <b>önkoşuludur</b>.</div>
     <div class="callout real"><b>Gerçek hayat: Spam filtresi</b>Filtre, “spam’e benzeyen e-postalar spam’dir” gibi bir varsayım olmadan, hiç görmediği bir e-posta için karar veremez. Bu varsayım yanlışsa (spam yöntemi değişirse) filtre hata yapar.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Adım adım örnekler">
+  <div class="panel">
+    <div class="kicker">Bölüm 2 · Adım adım</div>
+    <h2>Olumsuz örnek hangi kuralı eler?</h2>
+    <div data-examples="2"></div>
+    <details class="lab-frame">
+      <summary>Nasıl çalışmalısın?</summary>
+      <p>Bir sonraki sonucu tahmin et. İleri ile kontrol et, Geri ile değişen değerleri karşılaştır. Başa dön ile aynı örneği yeniden çöz.</p>
+      <p class="lab-src">Bölüm 2 için hazırlanan bu küçük sayısal örneklerde veriler temsilidir. Ondalıklı sonuçlar gerektiğinde yuvarlanır.</p>
+    </details>
   </div>
 </section>
 

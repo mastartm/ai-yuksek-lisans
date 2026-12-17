@@ -678,3 +678,37 @@ ul.dayflow li.dim { opacity: .45; }
   .walk { grid-template-columns: 1fr; gap: 10px; }
   .walk-actions .btn { font-size: .9rem; padding: 9px; }
 }
+
+/* Makine öğrenmesi · çözümlü örnekler */
+.ex-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.ex-pick [aria-pressed="true"] { color: var(--surface); background: var(--brand); }
+.ex-visual {
+  display: grid; align-content: center; gap: 14px; background: var(--surface-2);
+  border-radius: 16px; text-align: center; padding: clamp(12px, 2vw, 26px); min-height: 245px;
+}
+.ex-visual, [data-examples] .walk > * { min-width: 0; overflow-wrap: anywhere; }
+.ex-visual svg text { font-size: 16px; fill: var(--text); }
+.ex-bar { display: grid; grid-template-columns: minmax(48px, 25%) 1fr 3.5em; gap: 8px; align-items: center; font-size: .92rem; }
+.ex-bar > span { text-align: right; }
+.ex-bar > div { background: var(--line); border-radius: 6px; }
+.ex-bar i { display: block; height: 18px; border-radius: inherit; background: var(--node-stroke); }
+.ex-bar.chosen i { background: var(--brand); }
+.ex-bar.chosen strong { color: var(--brand); }
+.ex-cells, .ex-tree > div { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.ex-cells > div, .ex-chain span, .ex-tree span, .ex-tree b {
+  border: 1px solid var(--node-stroke); border-radius: 10px; background: var(--surface);
+  padding: 9px 6px; display: grid; place-items: center;
+}
+.ex-cells > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ex-visual .chosen:not(.ex-bar) { background: var(--brand-soft); border: 2px solid var(--brand); font-weight: 700; }
+.ex-chain { display: grid; justify-items: center; }
+.ex-chain span { width: 90%; }
+.ex-chain i { color: var(--brand); font-style: normal; }
+.ex-tree b { margin: 0 auto 30px; width: 75%; }
+.ex-tree > div { position: relative; }
+.ex-tree > div::before { content: ""; position: absolute; left: 24%; right: 24%; top: -16px; height: 15px; border: 2px solid var(--node-stroke); border-bottom: 0; }
+.ex-tree > div::after { content: ""; position: absolute; left: 50%; top: -30px; height: 14px; border-left: 2px solid var(--node-stroke); }
+@media (max-width: 500px) {
+  .ex-visual { min-height: 180px; }
+  .ex-pick .btn { padding: 7px 9px; font-size: .9rem; }
+}

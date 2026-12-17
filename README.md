@@ -20,6 +20,9 @@ Beş dersin tamamı baştan sona hazır: Makine Öğrenmesi ve Görüntü İşle
 
 ## Özellikler
 
+- **Makine Öğrenmesi çözümlü örnekleri** — Bölüm numarasından doğrudan açabilirsin. [1](makine-ogrenmesi/bolum-1.html#12) · [2](makine-ogrenmesi/bolum-2.html#14) · [3](makine-ogrenmesi/bolum-3.html#14) · [4](makine-ogrenmesi/bolum-4.html#12) · [5](makine-ogrenmesi/bolum-5.html#11) · [6](makine-ogrenmesi/bolum-6.html#9) · [7](makine-ogrenmesi/bolum-7.html#13) · [8](makine-ogrenmesi/bolum-8.html#10) · [9](makine-ogrenmesi/bolum-9.html#10) · [10](makine-ogrenmesi/bolum-10.html#11) · [11](makine-ogrenmesi/bolum-11.html#13) · [12](makine-ogrenmesi/bolum-12.html#11) · [13](makine-ogrenmesi/bolum-13.html#10) · [14](makine-ogrenmesi/bolum-14.html#11)
+- `assets/js/ml-examples.js` her bölümün özetinden önceki örnekleri ve adım kontrollerini oluşturur.
+
 - **İlerleme** — Ders sayfasında son slayta dön, görülen slaytları ve en iyi quiz puanını izle. Tüm sorular yanıtlanıp sonuç ekranı açılınca quiz tamamlanır. Yarım quizler kaydedilmez. Veriler tarayıcının yerel depolamasındadır. Dosyaları doğrudan açarken sayfalar arasında kayıt paylaşılmayabilir. Takip için GitHub Pages veya yerel sunucu kullan.
 - **Adım adım öğrenme** — [Bayır inişinde](makine-ogrenmesi/bolum-4.html#5) son iki doğruyu karşılaştır. Aynı sekiz noktayı [k-ortalamalar](makine-ogrenmesi/bolum-9.html#5), [tek bağlantı](makine-ogrenmesi/bolum-10.html#8) ve [DBSCAN](makine-ogrenmesi/bolum-11.html#7) ile incele.
 - **Uygulamalar** — [4N1K ile makale özeti çıkarma](arastirma-yontemleri/bolum-2.html#6) ve [SNOMED CT, Wikidata ve Cyc karşılaştırması](yapay-zeka-temelleri/bolum-4.html#7).

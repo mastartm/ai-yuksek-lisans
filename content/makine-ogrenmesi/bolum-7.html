@@ -5,7 +5,7 @@ no: 7
 title: Naive Bayes, Bayes Ağları ve Model Değerlendirme
 quiz: QUIZ_ML_7
 quiz_file: ml-bolum-7-quiz.js
-scripts: ml7.js
+scripts: ml7.js ml-examples.js
 -->
 <section class="slide" data-title="Başlangıç">
   <div class="panel">
@@ -235,6 +235,19 @@ scripts: ml7.js
       <li>t, tablo değerini aşarsa farkın anlamlı olduğu, modellerin gerçekten farklı olduğu sonucuna varılır.</li>
     </ol>
     <div class="callout real"><b>Gerçek hayat: İki modeli karşılaştırmak (sayılar bu sitenin örneğidir)</b>M₁’in hatası %9,8, M₂’nin %10,1 çıktı diyelim. 10 katlı çapraz doğrulama ve t testiyle bu 0,3 puanlık farkın anlamlı olup olmadığına bakmadan M₁’i seçmek, şansı kazanç sanmaktır.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Adım adım örnekler">
+  <div class="panel">
+    <div class="kicker">Bölüm 7 · Adım adım</div>
+    <h2>Kanıttan tahmine</h2>
+    <div data-examples="7"></div>
+    <details class="lab-frame">
+      <summary>Nasıl çalışmalısın?</summary>
+      <p>Bir sonraki sonucu tahmin et. İleri ile kontrol et, Geri ile değişen değerleri karşılaştır. Başa dön ile aynı örneği yeniden çöz.</p>
+      <p class="lab-src">Bölüm 7 için hazırlanan bu küçük sayısal örneklerde veriler temsilidir. Ondalıklı sonuçlar gerektiğinde yuvarlanır.</p>
+    </details>
   </div>
 </section>
 
