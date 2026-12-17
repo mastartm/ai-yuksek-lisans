@@ -5,7 +5,7 @@ no: 9
 title: Bölümlemeli Kümeleme (k-ortalamalar, PAM, CLARA)
 quiz: QUIZ_ML_9
 quiz_file: ml-bolum-9-quiz.js
-scripts: ml9.js
+scripts: ml9.js cluster-steps.js
 -->
 <section class="slide" data-title="Başlangıç">
   <div class="panel">
@@ -61,6 +61,22 @@ scripts: ml9.js
     </ol>
     <div class="callout real"><b>Gerçek hayat: k = 3 örneği (ders notundaki örnek)</b>İki boyutlu uzaydaki bir nesne kümesi için k = 3 verilir. Rastgele üç merkez konur, nesneler en yakın merkezin kümesine atanır, merkezler küme ortalamasına kayar ve nesneler yeniden atanır; merkezler oynamayınca son kümeler döndürülür.</div>
     <div class="callout idea"><b>Neden açgözlü?</b>Hata fonksiyonunu tam optimize etmek zordur: küme sayısı yalnızca iki olsa bile genel Öklit uzayında NP-zor bir problemdir. Bu yüzden çoğunlukla açgözlü (greedy) yöntemlere başvurulur.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Adım adım K-ortalamalar">
+  <div class="panel">
+    <div class="kicker">Kümeleme · Adım adım</div>
+    <h2>K-ortalamalar</h2>
+    <p>Bir noktayı en yakın merkeze atadıktan sonra merkez yer değiştirir. Hata nasıl değişiyor?</p>
+    <div class="walk" data-walk="means"></div>
+    <details class="datad"><summary>Veri ve terimler</summary>
+      Bu örnek için üretilen sekiz sanal nokta üç yöntemde de aynıdır.
+      A(1,2), B(3,2), C(4,3), D(4,1), E(10,4), F(11,3), G(11,5), H(7,7).
+      İki eksende de ölçek aynı. Uzaklık, iki nokta arasındaki düz çizginin uzunluğudur (Öklit).
+      K1, K2 gibi etiketler küme adlarıdır. Numaralar bir sıralama belirtmez.
+    </details>
+    <p>Aynı noktalarla karşılaştır · <a href="bolum-10.html#8">Tek bağlantı</a> · <a href="bolum-11.html#7">DBSCAN</a></p>
   </div>
 </section>
 

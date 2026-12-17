@@ -67,12 +67,12 @@ scripts: ml4.js
     <p>Başlangıçta θ rastgele (burada sıfır) seçilir. Sonra her adımda J’yi en çok azaltan yönde küçük bir adım atılır. Buna <b>bayır inişi</b> (gradient descent) denir. Adım uzunluğunu <b>öğrenme oranı α</b> belirler.</p>
     <p>Tek bir örnek için güncelleme kuralı, <b>LMS</b> (least mean squares) kuralı olarak bilinir:</p>
     <p class="big-quote" style="font-size:1.05rem">θⱼ ← θⱼ + α · (y − h(x)) · xⱼ</p>
-    <p>Güncelleme miktarı <b>hatayla orantılıdır</b>: hata küçükse adım küçük, hata büyükse adım büyük. Tahmin gerçeğin altındaysa (pozitif hata) θ artar, üstündeyse azalır. Aşağıda α’yı değiştirip adım at; çok büyük α’nın ne yaptığını da gör:</p>
+    <p>Güncelleme miktarı <b>hatayla orantılıdır</b>: hata küçükse adım küçük, hata büyükse adım büyük. Güncellemenin yönünü hata ile xⱼ değerinin çarpımının işareti belirler. Aşağıda α’yı değiştirip adım at; çok büyük α’nın ne yaptığını da gör:</p>
     <div class="lab-frame">
       <b>Bu laboratuvarda</b>
       <ul>
-        <li><b>Ne yapacaksın:</b> α (öğrenme oranı) kaydırıcısını seç. “1 adım” ya da “20 adım”a bas; “Sıfırla” ile baştan başla.</li>
-        <li><b>Ne göreceksin:</b> Mavi çizgi noktalara yaklaşır; maliyet J düşer, eğim θ₁ oturur.</li>
+        <li><b>Ne yapacaksın:</b> α (öğrenme oranı) kaydırıcısını seç. “1 adım” ile doğruyu güncelle. “1 adım geri” ile karşılaştır. “20 adım” ardışık güncellemeler yapar.</li>
+        <li><b>Ne göreceksin:</b> Düz çizgi yeni tahmini, kesikli çizgi bir önceki tahmini gösterir. Maliyet J ve eğim θ₁ değişimini izle.</li>
         <li><b>Ne anlamalısın:</b> Hata büyükken adım büyük, küçükken küçüktür. α çok büyükse adımlar çözümü aşar ve çizgi “patlar” (ıraksar).</li>
       </ul>
       <details><summary>Terimler</summary><dl><dt>α (öğrenme oranı)</dt><dd>Her adımın büyüklüğü.</dd><dt>Maliyet J</dt><dd>Tahminlerin gerçek değerlerden hata kareleri ortalaması (yarısı); ne kadar küçükse o kadar iyi.</dd><dt>θ₁</dt><dd>Doğrunun eğimi.</dd></dl></details>

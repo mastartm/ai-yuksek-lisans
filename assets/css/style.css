@@ -89,29 +89,6 @@ a.card:hover { border-color: var(--brand); }
 .tag.soon { background: var(--surface-2); color: var(--muted); }
 footer.site { color: var(--muted); font-size: .85rem; padding: 24px 0 48px; border-top: 1px solid var(--line); }
 
-/* Ders kataloğu */
-.catalog { padding: 38px 0 20px; }
-.catalog h1 { margin-bottom: .25em; }
-#lookup {
-  width: 100%; font: inherit; padding: 14px 18px; color: var(--text);
-  background: var(--surface); border: 1px solid var(--node-stroke); border-radius: 12px;
-}
-#lookup:focus { outline: 3px solid var(--brand); outline-offset: 2px; }
-#lookup::placeholder { color: var(--muted); }
-.shortcuts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: .92rem; color: var(--muted); }
-.shortcuts a { text-underline-offset: 4px; font-weight: 600; }
-#courses[hidden], #results[hidden] { display: none; }
-#courses .card { display: flex; flex-direction: column; align-items: start; }
-#courses .card p { color: var(--muted); }
-#courses .tag { margin-top: auto; }
-#courses svg {
-  fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linejoin: round;
-  background: var(--brand-soft); border-radius: 12px; padding: 7px; margin-bottom: 14px;
-}
-#courses .card:nth-child(even) svg { stroke: var(--ok); background: var(--ok-soft); }
-#courses .card:nth-child(3) svg { stroke: var(--warn); background: var(--warn-soft); }
-#results .rt { min-width: 0; overflow-wrap: anywhere; }
-
 /* ---------- Slayt motoru ---------- */
 .deck { max-width: 1100px; margin: 0 auto; padding: 20px 16px 110px; }
 .slide { display: none; animation: slidein .25s ease; }
@@ -670,4 +647,34 @@ ul.dayflow li.dim { opacity: .45; }
 @media (max-width: 650px) {
   .knowledge { flex-direction: column; gap: 4px; }
   .knowledge span { transform: rotate(90deg); }
+}
+
+/* Ders ilerlemesi */
+.study-progress {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; padding: 18px;
+}
+.study-progress progress { width: 100%; height: 12px; accent-color: var(--brand); }
+.study-progress small, .chlist .rt small { display: block; color: var(--muted); font-weight: normal; }
+.study-progress small { width: 100%; }
+.chlist .rt { min-width: 0; overflow-wrap: anywhere; }
+.chlist .tag { white-space: nowrap; }
+.chlist .passed { color: var(--ok); background: var(--ok-soft); }
+.toc li.seen button::after { content: " ✓"; color: var(--ok); }
+.toc li button:focus-visible { outline: 2px solid var(--brand); }
+
+/* Üç kümeleme yöntemi için ortak adım görünümü */
+.walk { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: center; margin: 18px 0; }
+.walk-plot { background: var(--surface-2); border-radius: 16px; }
+.walk svg { width: 100%; display: block; text-anchor: middle; font-size: 18px; }
+.walk-grid path { stroke: var(--line); }
+.walk-grid text { fill: var(--muted); font-size: 15px; }
+.walk-side small { color: var(--brand); font-weight: bold; }
+.walk-side h3 { margin-top: 4px; }
+.walk-actions, .walk-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.walk-actions { margin-top: 16px; }
+.walk-groups span { background: var(--surface-2); border-left: 4px solid; padding: 3px 8px; font-size: .88rem; }
+@media (max-width: 760px) {
+  .walk { grid-template-columns: 1fr; gap: 10px; }
+  .walk-actions .btn { font-size: .9rem; padding: 9px; }
 }

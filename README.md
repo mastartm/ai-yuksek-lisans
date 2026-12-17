@@ -20,7 +20,8 @@ Beş dersin tamamı baştan sona hazır: Makine Öğrenmesi ve Görüntü İşle
 
 ## Özellikler
 
-- **Bölüm arama** — Ana sayfada ders ve bölüm adlarını birlikte ara. Örneğin `goruntu isleme histogram` yazabilirsin.
+- **İlerleme** — Ders sayfasında son slayta dön, görülen slaytları ve en iyi quiz puanını izle. Tüm sorular yanıtlanıp sonuç ekranı açılınca quiz tamamlanır. Yarım quizler kaydedilmez. Veriler tarayıcının yerel depolamasındadır. Dosyaları doğrudan açarken sayfalar arasında kayıt paylaşılmayabilir. Takip için GitHub Pages veya yerel sunucu kullan.
+- **Adım adım öğrenme** — [Bayır inişinde](makine-ogrenmesi/bolum-4.html#5) son iki doğruyu karşılaştır. Aynı sekiz noktayı [k-ortalamalar](makine-ogrenmesi/bolum-9.html#5), [tek bağlantı](makine-ogrenmesi/bolum-10.html#8) ve [DBSCAN](makine-ogrenmesi/bolum-11.html#7) ile incele.
 - **Uygulamalar** — [4N1K ile makale özeti çıkarma](arastirma-yontemleri/bolum-2.html#6) ve [SNOMED CT, Wikidata ve Cyc karşılaştırması](yapay-zeka-temelleri/bolum-4.html#7).
 
 - **Slaytlar:** ok tuşları, alttaki Önceki / Sonraki düğmeleri ve içindekiler menüsüyle gezilir. Her bölümün başında "Büyük resim" şeması bulunur.
@@ -53,6 +54,7 @@ Sonra `http://localhost:8137` adresine git.
 | `tools/yardimci/` | Yardımcı betikler: `frames_more.py` (her laboratuvarın önüne “ne yapacaksın / ne göreceksin / ne anlamalısın” çerçevesi ekler), `enable.py` (`chapters.js` içinde bölümü “hazır” yapar) |
 | `assets/js/chapters.js` | Ders ve bölüm kayıt defteri (kartlar ve listeler buradan çizilir) |
 | `assets/js/deck.js` | Slayt motoru (ok tuşları, içindekiler, tema) |
+| `assets/js/cluster-steps.js` | Üç kümeleme yönteminin adım adım çizimi |
 | `assets/js/quiz.js` | Quiz motoru |
 | `assets/js/responsive.js` | Dar ekranda çizim ve tabloları kaydırılabilir yapar |
 | `assets/js/*.js` (diğerleri) | Konuya özel etkileşimli araçlar (`yz1`, `yz4`–`yz10`, `puzzle8`, `ml1`–`ml14`, `gi1`, `gi4`–`gi14`, `imglab`, `vb`, `vb4`–`vb10`, `ar`, `ar5`, `ar6`, arama araçları) |

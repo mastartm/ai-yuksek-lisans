@@ -5,7 +5,7 @@ no: 11
 title: Yoğunluk ve Izgara Tabanlı Kümeleme, Kümelemenin Değerlendirilmesi
 quiz: QUIZ_ML_11
 quiz_file: ml-bolum-11-quiz.js
-scripts: ml11.js
+scripts: ml11.js cluster-steps.js
 -->
 <section class="slide" data-title="Başlangıç">
   <div class="panel">
@@ -107,6 +107,22 @@ scripts: ml11.js
       <p class="lab-src">Veri notta yok; bu site için üretilmiş 90 sanal nokta (iki hilal + 10 dağınık nokta). Algoritma notundaki Bölüm 11.2.1’e dayanır; komşu sayımına noktanın kendisi de dahil edilmiştir (bu site tercihi).</p>
     </div>
     <div class="lab" id="dbscanlab"></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Adım adım DBSCAN">
+  <div class="panel">
+    <div class="kicker">Kümeleme · Adım adım</div>
+    <h2>DBSCAN</h2>
+    <p>Önce A, sonra B noktasına bak. İlk kararın neden değiştiğini izle.</p>
+    <div class="walk" data-walk="density"></div>
+    <details class="datad"><summary>Veri ve terimler</summary>
+      Bu örnek için üretilen sekiz sanal nokta üç yöntemde de aynıdır.
+      A(1,2), B(3,2), C(4,3), D(4,1), E(10,4), F(11,3), G(11,5), H(7,7).
+      İki eksende de ölçek aynı. Uzaklık, iki nokta arasındaki düz çizginin uzunluğudur (Öklit).
+      K1, K2 gibi etiketler küme adlarıdır. Numaralar bir sıralama belirtmez.
+    </details>
+    <p>Aynı noktalarla karşılaştır · <a href="bolum-9.html#5">K-ortalamalar</a> · <a href="bolum-10.html#8">Tek bağlantı</a></p>
   </div>
 </section>
 

@@ -13,6 +13,28 @@
 
   function safe(fn) { try { return fn(); } catch (e) { return null; } }
 
+  // Sadece açılmış ders slaytlarını say. Quiz sonucu quiz.js tarafından saklanır.
+  var quiz = document.getElementById('quiz');
+  var data = quiz && window[quiz.dataset.quiz];
+  var key = data && 'study-v1-' + data.id;
+  var titles = slides.filter(function (s) { return !s.contains(quiz); })
+    .map(function (s) { return s.dataset.title; });
+  function remember() {
+    if (!key) return;
+    var state = safe(function () { return JSON.parse(localStorage.getItem(key)); });
+    var seen = state && Array.isArray(state.seen) ? state.seen : [];
+    var last = slides[cur].dataset.title;
+    seen = titles.filter(function (t) { return t === last || seen.indexOf(t) !== -1; });
+    slides.forEach(function (s, i) {
+      tocList.children[i].classList.toggle('seen', seen.indexOf(s.dataset.title) !== -1);
+    });
+    safe(function () {
+      localStorage.setItem(key, JSON.stringify({
+        seen: seen, total: titles.length, slide: cur + 1, last: last, time: Date.now()
+      }));
+    });
+  }
+
   /* İçindekiler: her slaytın data-title değerinden */
   slides.forEach(function (s, i) {
     var li = document.createElement('li');
@@ -29,6 +51,7 @@
     slides[cur].classList.remove('active');
     cur = i;
     slides[cur].classList.add('active');
+    remember();
     count.textContent = (cur + 1) + ' / ' + slides.length;
     bar.style.width = ((cur + 1) / slides.length * 100) + '%';
     prev.disabled = cur === 0;

@@ -5,7 +5,7 @@ no: 10
 title: Hiyerarşik Kümeleme
 quiz: QUIZ_ML_10
 quiz_file: ml-bolum-10-quiz.js
-scripts: ml10.js
+scripts: ml10.js cluster-steps.js
 -->
 <section class="slide" data-title="Başlangıç">
   <div class="panel">
@@ -135,6 +135,22 @@ scripts: ml10.js
       <p class="lab-src">Veri: ders notundaki 6 noktalı yakınlık matrisi (Bölüm 10.3). Tek ve tam bağlantının birleşme sırası notundakiyle aynıdır. Grup ortalama sonucu notta çizilmemiştir; siteyi yapan hesaplamıştır. Kesme çizgisi ise bu sitenin eklediği bir araçtır.</p>
     </div>
     <div class="lab" id="hlab"></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Adım adım Tek bağlantı">
+  <div class="panel">
+    <div class="kicker">Kümeleme · Adım adım</div>
+    <h2>Tek bağlantı</h2>
+    <p>Önce en yakın çiftleri birleştir. İki küme kaldığında H hangi tarafta?</p>
+    <div class="walk" data-walk="link"></div>
+    <details class="datad"><summary>Veri ve terimler</summary>
+      Bu örnek için üretilen sekiz sanal nokta üç yöntemde de aynıdır.
+      A(1,2), B(3,2), C(4,3), D(4,1), E(10,4), F(11,3), G(11,5), H(7,7).
+      İki eksende de ölçek aynı. Uzaklık, iki nokta arasındaki düz çizginin uzunluğudur (Öklit).
+      K1, K2 gibi etiketler küme adlarıdır. Numaralar bir sıralama belirtmez.
+    </details>
+    <p>Aynı noktalarla karşılaştır · <a href="bolum-9.html#5">K-ortalamalar</a> · <a href="bolum-11.html#7">DBSCAN</a></p>
   </div>
 </section>
 

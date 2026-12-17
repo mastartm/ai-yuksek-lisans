@@ -51,48 +51,13 @@
   /* Giriş sayfası: ders kartları, tıklayınca dersin bölüm listesine gider */
   var coursesBox = document.getElementById('courses');
   if (coursesBox) {
-    var icons = {
-      'yapay-zeka-temelleri': 'M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10',
-      'makine-ogrenmesi': 'M2 21L22 3 M4 11h2v2H4z M12 5h2v2h-2z M13 15h2v2h-2z M19 10h2v2h-2z',
-      'goruntu-isleme': 'M3 3h18v18H3z M3 17l6-6 5 5 3-3 4 4 M15 7h2v2h-2z',
-      'veri-bilimi': 'M3 3v18h18 M7 17v-5h3v5z M15 17V6h3v11z',
-      'arastirma-yontemleri': 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10l2 2 4-4'
-    };
-    var entries = [];
-    function fold(s) {
-      return s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
     C.forEach(function (c) {
-      c.chapters.forEach(function (x) {
-        if (x[2]) entries.push({ course: c, chapter: x, key: fold(c.title + ' ' + x[1]) });
-      });
       var ready = c.chapters.filter(function (x) { return x[2]; }).length;
       var a = document.createElement('a'); a.className = 'card'; a.href = c.slug + '/index.html';
-      a.innerHTML = '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24"><path d="' + icons[c.slug] + '"/></svg><h3>' + c.title + '</h3><p>' + c.blurb + '</p>' +
+      a.innerHTML = '<div class="num">DERS</div><h3>' + c.title + '</h3><p>' + c.blurb + '</p>' +
         '<span class="tag' + (ready ? '' : ' soon') + '">' + ready + ' / ' + c.chapters.length + ' bölüm hazır</span>';
       coursesBox.appendChild(a);
     });
-    document.getElementById('catalog-count').textContent = 'Yüksek lisans · ' + C.length + ' ders · ' + entries.length + ' bölüm';
-    var input = document.getElementById('lookup');
-    var results = document.getElementById('results');
-    function search() {
-      var query = fold(input.value.trim());
-      var words = query.split(/\s+/);
-      coursesBox.hidden = !!query;
-      results.textContent = '';
-      if (query) entries.forEach(function (entry) {
-        if (!words.every(function (w) { return entry.key.indexOf(w) !== -1; })) return;
-        var x = entry.chapter;
-        var c = entry.course;
-        results.appendChild(row(c.slug + '/bolum-' + x[0] + '.html', x[0], c.title + ' · ' + x[1], true));
-      });
-      var count = results.childElementCount;
-      results.hidden = !count;
-      document.getElementById('matches').textContent = !query ? '' :
-        (count ? count + ' bölüm bulundu' : 'Bölüm bulunamadı. Daha kısa bir başlık dene.');
-    }
-    input.addEventListener('input', search);
-    window.addEventListener('pageshow', search);
   }
 
   /* Ders sayfası: tüm bölümler tek liste */
@@ -100,10 +65,62 @@
   if (chBox) {
     chBox.className = 'chlist';
     var slug = document.body.getAttribute('data-course');
-    C.forEach(function (c) {
-      if (c.slug !== slug) return;
-      c.chapters.forEach(function (x) { chBox.appendChild(row('bolum-' + x[0] + '.html', x[0], x[1], !!x[2])); });
-    });
+    var codes = { 'yapay-zeka-temelleri': 'yz', 'makine-ogrenmesi': 'ml',
+      'veri-bilimi': 'vb', 'goruntu-isleme': 'gi', 'arastirma-yontemleri': 'ar' };
+    var course = C.find(function (c) { return c.slug === slug; });
+    var panel = document.createElement('section');
+    panel.className = 'study-progress';
+    chBox.before(panel);
+
+    function renderProgress() {
+      var done = 0, latest = null, available = true;
+      chBox.textContent = '';
+      course.chapters.forEach(function (x) {
+        var name = 'bolum-' + x[0];
+        // İlk hazırlanan YZ3 quizinin kimliği ders kodu içermiyor.
+        var id = codes[slug] === 'yz' && x[0] === 3 ? name : codes[slug] + '-' + name;
+        var state = null, best = null;
+        try {
+          best = localStorage.getItem('quiz-best-' + id);
+          state = JSON.parse(localStorage.getItem('study-v1-' + id));
+        } catch (e) { available = false; }
+        var item = row(name + '.html', x[0], x[1], !!x[2]);
+        var tag = item.querySelector('.tag');
+        var finished = best !== null && /^([0-9]{1,2}|100)$/.test(best);
+        if (finished) {
+          done++;
+          tag.textContent = '✓ En iyi %' + best;
+          tag.classList.add('passed');
+        } else if (x[2]) tag.textContent = 'Başla';
+        if (state && Array.isArray(state.seen) && Number.isInteger(state.slide) && state.slide > 0) {
+          var info = document.createElement('small');
+          info.textContent = state.seen.length + '/' + state.total + ' slayt görüldü';
+          item.querySelector('.rt').appendChild(info);
+          if (!finished) tag.textContent = 'Devam et';
+          item.href += '#' + state.slide;
+          if (!latest || state.time > latest.time) {
+            latest = { time: state.time, href: item.href, title: 'Bölüm ' + x[0] + ' · ' + state.last };
+          }
+        }
+        chBox.appendChild(item);
+      });
+      panel.innerHTML = '<b>Ders ilerlemen</b><span>' + done + ' / ' + course.chapters.length +
+        ' quiz tamamlandı</span><progress aria-label="Tamamlanan quizler" max="' +
+        course.chapters.length + '" value="' + done + '"></progress>';
+      if (latest) {
+        var link = document.createElement('a');
+        link.href = latest.href;
+        link.textContent = 'Kaldığın yerden devam et → ' + latest.title;
+        panel.appendChild(link);
+      }
+      var note = document.createElement('small');
+      note.textContent = available ? 'Tam quizler puandan bağımsız sayılır. Slayt konumu ve en iyi puan bu tarayıcıda saklanır. Yarım quiz baştan başlar.' :
+        'Tarayıcı kayıtlarına erişilemedi. İlerlemen kaydedilemeyebilir.';
+      panel.appendChild(note);
+    }
+    renderProgress();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) renderProgress(); });
+    window.addEventListener('storage', renderProgress);
   }
 
   /* Tema (ders ve giriş sayfaları) */

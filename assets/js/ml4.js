@@ -23,20 +23,35 @@
     var xs = raw.map(function (p) { return (p[0] - 145) / 100; });
     var ys = raw.map(function (p) { return p[1] / 10; });
     var m = xs.length, th0, th1, steps, alpha = 0.3;
-    function reset() { th0 = 0; th1 = 0; steps = 0; }
+    var historySteps = [];
+    function reset() { th0 = 0; th1 = 0; steps = 0; historySteps = []; }
     function cost() { var s = 0; for (var i = 0; i < m; i++) { var e = th0 + th1 * xs[i] - ys[i]; s += e * e; } return s / (2 * m); }
-    function step() { var g0 = 0, g1 = 0; for (var i = 0; i < m; i++) { var e = th0 + th1 * xs[i] - ys[i]; g0 += e; g1 += e * xs[i]; } th0 -= alpha * g0 / m; th1 -= alpha * g1 / m; steps++; }
-    var row = el('div', 'slider-row'); row.innerHTML = '<label for="gda">Öğrenme oranı α</label><input id="gda" type="range" min="0.02" max="2" step="0.02" value="0.3"><output id="gdo">0,30</output>';
+    function step() {
+      if (Math.max(Math.abs(th0), Math.abs(th1)) >= 1e6) return;
+      var g0 = 0, g1 = 0;
+      for (var i = 0; i < m; i++) {
+        var e = th0 + th1 * xs[i] - ys[i];
+        g0 += e; g1 += e * xs[i];
+      }
+      historySteps.push({ intercept: th0, slope: th1, cost: cost(), rate: alpha, gradient: g1 / m });
+      th0 -= alpha * g0 / m; th1 -= alpha * g1 / m; steps++;
+    }
+    var row = el('div', 'slider-row'); row.innerHTML = '<label for="gda">Öğrenme oranı α</label><input id="gda" type="range" min="0.02" max="2.2" step="0.02" value="0.3"><output id="gdo">0,30</output>';
     gd.appendChild(row);
     var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + Hh, 'class': 'diagram', role: 'img', 'aria-label': 'Noktalara doğru uydurma' }, null); gd.appendChild(svg);
     function X(x) { return L + (x + 1.1) / 2.2 * (W - L - R); }
     function Y(y) { return T + (1 - (y + 0.5) / 6.5) * (Hh - T - B); }
     axes(svg, 'konut alanı (m²) →', 'kira');
     xs.forEach(function (x, i) { svgEl('circle', { cx: X(x), cy: Y(ys[i]), r: 5, 'class': 'd-brand' }, svg); });
+    var ghost = svgEl('line', { stroke: 'var(--muted)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, svg);
     var line = svgEl('line', { 'class': 'd-line-brand' }, svg);
     var info = el('div', 'metrics'); gd.appendChild(info);
     var bar = el('div', 'chips');
     function mk(t, fn) { var b = el('button', 'btn', t); b.type = 'button'; b.addEventListener('click', fn); bar.appendChild(b); return b; }
+    var back = mk('1 adım geri', function () {
+      var prev = historySteps.pop();
+      th0 = prev.intercept; th1 = prev.slope; steps--; draw();
+    });
     mk('1 adım', function () { step(); draw(); });
     mk('20 adım', function () { for (var i = 0; i < 20; i++) step(); draw(); });
     mk('Sıfırla', function () { reset(); draw(); });
@@ -50,10 +65,22 @@
       line.setAttribute('y1', Math.max(-2000, Math.min(2000, Y(y1)))); line.setAttribute('y2', Math.max(-2000, Math.min(2000, Y(y2))));
       var j = cost();
       info.innerHTML = '<div class="metric"><b>' + steps + '</b>adım</div><div class="metric"><b>' + (ok ? f3(j) : 'patladı') + '</b>maliyet J</div><div class="metric"><b>' + (ok ? f2(th1) : '–') + '</b>eğim θ₁</div>';
-      note.innerHTML = !ok ? '<b>Iraksadı.</b>α çok büyük: adımlar çözümü aşıp her seferinde daha uzağa savruldu. Sıfırla ve α’yı küçült.' :
-        j > 1.5 ? '<b>Başlangıç.</b>Doğru henüz noktaları yakalamıyor. Adım at; hata azaldıkça adımlar küçülür.' :
-        j > 0.05 ? '<b>Yaklaşıyor.</b>Her adımda maliyet düşüyor. Hata büyükken güncelleme büyük, hata küçülünce küçük olur.' :
-        '<b>Yakınsadı.</b>Maliyet artık neredeyse değişmiyor. Doğru, noktalara en küçük kareler anlamında oturdu.';
+      var prev = historySteps[steps - 1];
+      back.disabled = !prev;
+      ghost.setAttribute('visibility', prev ? 'visible' : 'hidden');
+      if (!prev) {
+        note.textContent = 'Bir adım at. Kesikli çizgi önceki doğruyu, düz çizgi güncellenmiş doğruyu gösterecek.';
+        return;
+      }
+      ghost.setAttribute('x1', X(x1)); ghost.setAttribute('x2', X(x2));
+      ghost.setAttribute('y1', Y(prev.intercept + prev.slope * x1));
+      ghost.setAttribute('y2', Y(prev.intercept + prev.slope * x2));
+      var trend = Math.abs(j - prev.cost) < 0.0005 ? 'Maliyet neredeyse sabit' :
+        j < prev.cost ? 'Maliyet azaldı' : 'Maliyet arttı. Daha küçük bir α dene';
+      note.innerHTML = !ok ? '<b>Iraksadı.</b> Geri al veya sıfırla ve α değerini küçült.' :
+        '<b>' + trend + '</b> J = ' + f3(prev.cost) + ' → ' + f3(j) +
+        '<br>Yeni eğim ≈ ' + f3(prev.slope) + ' − ' + f2(prev.rate) + ' × (' + f3(prev.gradient) +
+        ') = ' + f3(th1) + '<br>Kesikli çizgi bir önceki adımı gösterir. Parantez içindeki değer maliyetin eğime göre türevidir.';
     }
     row.querySelector('input').addEventListener('input', function (e) { alpha = +e.target.value; document.getElementById('gdo').textContent = f2(alpha); });
     reset(); draw();
